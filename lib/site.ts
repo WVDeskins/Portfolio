@@ -13,4 +13,12 @@ export const site = {
     ['Focus', 'Product & UX design, robotics'],
     ['Studied', 'BA Art and Design, West Virginia University'],
   ] as [string, string][],
+  // Company names on project pages link here
+  companyLinks: {
+    Bloomfield: 'https://bloomfield.ai',
+    'Penn Entertainment': 'https://www.pennentertainment.com',
+    'PNC Bank': 'https://www.pnc.com',
+    Wegmans: 'https://www.wegmans.com',
+    ServiceLink: 'https://www.svclnk.com',
+  } as Record<string, string>,
 };
