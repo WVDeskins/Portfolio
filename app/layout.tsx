@@ -8,6 +8,7 @@ const garamond = localFont({
     { path: './fonts/eb-garamond-latin-400-normal.woff2', weight: '400', style: 'normal' },
     { path: './fonts/eb-garamond-latin-500-normal.woff2', weight: '500', style: 'normal' },
     { path: './fonts/eb-garamond-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/eb-garamond-latin-700-normal.woff2', weight: '700', style: 'normal' },
     { path: './fonts/eb-garamond-latin-400-italic.woff2', weight: '400', style: 'italic' },
     { path: './fonts/eb-garamond-latin-600-italic.woff2', weight: '600', style: 'italic' },
   ],

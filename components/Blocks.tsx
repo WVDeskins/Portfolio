@@ -36,10 +36,35 @@ function Image({ b }: { b: Block }) {
   );
 }
 
+const isMedia = (col?: Block) => !!col?.children?.length && col.children.every((c) => c.type === 'image');
+
 /**
- * Renders a case study written in Notion.
- * Heading → section title, paragraph → body text, image → framed full-width image,
- * columns → side-by-side images (or text), lists, quotes, dividers and callouts.
+ * A set of Notion columns. Text in one column and images in the other becomes a section:
+ * text on the left, a 509px image column on the right. Anything else shows side by side.
+ */
+export function Row({ b }: { b: Block }) {
+  const cols = b.children ?? [];
+  const media = cols.find(isMedia);
+  const text = cols.find((c) => c !== media);
+  if (cols.length === 2 && media && text) {
+    return (
+      <section className="row">
+        <div className="row-text prose"><Blocks blocks={text.children ?? []} /></div>
+        <div className="row-media"><Blocks blocks={media.children ?? []} /></div>
+      </section>
+    );
+  }
+  return (
+    <div className="pair prose" style={{ gridTemplateColumns: `repeat(${cols.length || 1},minmax(0,1fr))` }}>
+      {cols.map((c) => <div key={c.id}><Blocks blocks={c.children ?? []} /></div>)}
+    </div>
+  );
+}
+
+/**
+ * Renders case-study text written in Notion.
+ * Heading → section title, paragraph → body, callout → result line (🎉 …),
+ * image → full-width image, lists, quotes, dividers and toggles.
  */
 export default function Blocks({ blocks }: { blocks: Block[] }) {
   const out: React.ReactNode[] = [];
@@ -53,18 +78,17 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
         if (v.rich_text.length) out.push(<p key={b.id}><Text rt={v.rich_text} /></p>); break;
       case 'quote':
         out.push(<blockquote key={b.id}><Text rt={v.rich_text} /></blockquote>); break;
-      case 'callout':
-        out.push(<aside key={b.id} className="callout"><Text rt={v.rich_text} /></aside>); break;
+      case 'callout': {
+        const icon = v.icon?.type === 'emoji' ? v.icon.emoji : '🎉';
+        out.push(<p key={b.id} className="result"><span aria-hidden="true">{icon} </span><Text rt={v.rich_text} /></p>);
+        break;
+      }
       case 'divider':
         out.push(<hr key={b.id} />); break;
       case 'image':
         out.push(<Image key={b.id} b={b} />); break;
       case 'column_list':
-        out.push(
-          <div key={b.id} className="pair" style={{ gridTemplateColumns: `repeat(${b.children?.length || 2},minmax(0,1fr))` }}>
-            {(b.children ?? []).map((c) => <div key={c.id} className="cell"><Blocks blocks={c.children ?? []} /></div>)}
-          </div>
-        ); break;
+        out.push(<Row key={b.id} b={b} />); break;
       case 'bulleted_list_item': case 'numbered_list_item': {
         const items: Block[] = [];
         while (i < blocks.length && blocks[i].type === b.type) items.push(blocks[i++]);

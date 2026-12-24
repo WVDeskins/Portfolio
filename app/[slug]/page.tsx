@@ -2,16 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getBlocks, getProjects } from '@/lib/notion';
+import type { Block } from '@/lib/notion';
 import { Cover } from '@/components/ProjectCard';
-import Blocks from '@/components/Blocks';
+import Blocks, { Row } from '@/components/Blocks';
 import { site } from '@/lib/site';
 import ProjectBar from '@/components/ProjectBar';
-
-const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
-  <span className="chev" aria-hidden="true">
-    <svg width="14" height="14" viewBox="0 0 14 14"><path d={dir === 'left' ? 'M8.5 2.5 4 7l4.5 4.5' : 'M5.5 2.5 10 7l-4.5 4.5'} fill="none" stroke="#000" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-  </span>
-);
 
 export const revalidate = 300;
 export const dynamicParams = true; // new projects published in Notion get a page without a redeploy
@@ -27,33 +22,69 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return p ? { title: p.title, description: `${p.title} · ${p.company}` } : {};
 }
 
+/**
+ * Splits a Notion page into the intro (everything before the first set of columns)
+ * and the rest, where each set of columns is a section and other blocks are grouped as text.
+ */
+function layout(blocks: Block[]) {
+  const first = blocks.findIndex((b) => b.type === 'column_list');
+  const intro = first < 0 ? blocks : blocks.slice(0, first);
+  const rest = first < 0 ? [] : blocks.slice(first);
+  const groups: ({ row: Block } | { text: Block[] })[] = [];
+  for (const b of rest) {
+    if (b.type === 'column_list') groups.push({ row: b });
+    else {
+      const last = groups[groups.length - 1];
+      if (last && 'text' in last) last.text.push(b);
+      else groups.push({ text: [b] });
+    }
+  }
+  return { intro, groups };
+}
+
 export default async function ProjectPage({ params }: { params: { slug: string } }) {
   const list = await published();
   const i = list.findIndex((x) => x.slug === params.slug);
   if (i < 0) notFound();
   const p = list[i];
   const next = list[(i + 1) % list.length];
-  const blocks = await getBlocks(p.id);
+  const { intro, groups } = layout(await getBlocks(p.id));
+  const co = site.companies[p.company];
 
   return (
     <div className="detail">
       <ProjectBar title={p.title} backHref={`/#work-${p.slug}`} />
-      <header className="head">
-        <h1 id="project-title">{p.title}</h1>
-        <div className="meta">
-          {site.companyLinks[p.company]
-            ? <a className="co-link" href={site.companyLinks[p.company]} target="_blank" rel="noopener noreferrer">{p.company}</a>
-            : <span className="co-link">{p.company}</span>}
-          {p.role && <span>{p.role}</span>}
-        </div>
-      </header>
-      <div className={`hero${p.coverShadow ? ' lift' : ''}`}><Cover p={p} /></div>
-      <article className="col prose">
-        <Blocks blocks={blocks} />
-        {list.length > 1 && (
-          <nav className="next" aria-label="Next project"><Link href={`/${next.slug}`}>{next.title}<Chevron dir="right" /></Link></nav>
+      <div className="page">
+        <header className="head">
+          <h1 id="project-title">{p.title}</h1>
+          <div className="meta">
+            {co ? <a href={co.url} target="_blank" rel="noopener noreferrer">{co.label}</a> : <span>{p.company}</span>}
+            {p.industry && <span>{p.industry}</span>}
+            {p.role && <span>{p.role}</span>}
+          </div>
+        </header>
+
+        {intro.length > 0 && <div className="text prose"><Blocks blocks={intro} /></div>}
+
+        <div className={`hero${p.coverShadow ? ' lift' : ''}`}><Cover p={p} /></div>
+
+        {groups.map((g, k) =>
+          'row' in g
+            ? <Row key={g.row.id} b={g.row} />
+            : <div key={k} className="text prose"><Blocks blocks={g.text} /></div>
         )}
-      </article>
+
+        {list.length > 1 && (
+          <nav className="next" aria-label="Next project">
+            <Link href={`/${next.slug}`} aria-label={`Next project: ${next.title}`}>
+              {next.title}
+              <span className="chev" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14"><path d="M5.5 2.5 10 7l-4.5 4.5" fill="none" stroke="#000" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+            </Link>
+          </nav>
+        )}
+      </div>
     </div>
   );
 }

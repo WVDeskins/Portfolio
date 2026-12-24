@@ -11,13 +11,23 @@ export function Cover({ p }: { p: Project }) {
   );
 }
 
+const Lock = () => (
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
+    <rect x="2.5" y="6.5" width="9" height="6" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    <path d="M4.5 6.5V4.5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+  </svg>
+);
+
 export default function ProjectCard({ p }: { p: Project }) {
-  const empty = p.status !== 'Published';
+  const soon = p.status !== 'Published';
   return (
-    <div className={`card${empty ? ' empty' : ''}${p.coverShadow ? ' lift' : ''}`} id={`work-${p.slug}`}>
+    <div className={`card${soon ? ' soon' : ''}${p.coverShadow ? ' lift' : ''}`} id={`work-${p.slug}`} aria-disabled={soon || undefined}>
       <Cover p={p} />
-      <h2>{p.title}</h2>
-      {!empty && <Link className="cover" href={`/${p.slug}`} aria-label={p.title} />}
+      <div className="card-foot">
+        <h2>{p.title}</h2>
+        {soon && <span className="lock"><Lock />Coming soon</span>}
+      </div>
+      {!soon && <Link className="cover" href={`/${p.slug}`} aria-label={p.title} />}
     </div>
   );
 }

@@ -13,12 +13,21 @@ export const site = {
     ['Focus', 'Product & UX design, robotics'],
     ['Studied', 'BA Art and Design, West Virginia University'],
   ] as [string, string][],
-  // Company names on project pages link here
-  companyLinks: {
-    Bloomfield: 'https://bloomfield.ai',
-    'Penn Entertainment': 'https://www.pennentertainment.com',
-    'PNC Bank': 'https://www.pnc.com',
-    Wegmans: 'https://www.wegmans.com',
-    ServiceLink: 'https://www.svclnk.com',
-  } as Record<string, string>,
+  aboutPhoto: { src: '/about-van.png', alt: 'Will sitting on the bumper of his red Volkswagen camper van at a roadside overlook at dusk' },
+  aboutLink: { label: 'Read my WVU Stories profile, Connect the Dots', url: 'https://stories.wvu.edu/connect-the-dots' },
+  // Covers kept in /public/covers, by project slug. These win over the Notion Cover,
+  // so delete a line here to go back to whatever is uploaded in Notion.
+  covers: {
+    'crop-and-farm-management': { src: '/covers/crop-management.webp', bg: '#d9a77a', alt: 'Rows of blueberry bushes on a farm in the desert foothills at sunset' },
+    wegmans: { src: '/covers/wegmans-inventory.webp', bg: '#c9d7ee', alt: 'Tablet showing the Wegmans Equipment Ordering Application' },
+    servicelink: { src: '/covers/servicelink-appraisal.webp', bg: '#bde9fb', alt: 'Three phone screens for appraisers: a day schedule, a property and a monthly orders summary' },
+  } as Record<string, { src: string; bg: string; alt: string }>,
+  // How each company appears under a project title, and where it links
+  companies: {
+    Bloomfield: { label: 'Bloomfield.ai', url: 'https://bloomfield.ai' },
+    'Penn Entertainment': { label: 'Penn Entertainment', url: 'https://sportsbook.thescore.bet/' },
+    'PNC Bank': { label: 'PNC Bank', url: 'https://www.pnc.com' },
+    Wegmans: { label: 'Wegmans', url: 'https://www.wegmans.com' },
+    ServiceLink: { label: 'ServiceLink', url: 'https://www.svclnk.com' },
+  } as Record<string, { label: string; url: string }>,
 };

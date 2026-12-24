@@ -34,7 +34,7 @@ export default function Header() {
       <nav className="links">
         <button type="button" onClick={() => about.current?.showModal()}>About</button>
         <button type="button" onClick={() => { setMsg(''); contact.current?.showModal(); }}>Contact</button>
-        <a href={site.linkedin}>Linkedin</a>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a>
       </nav>
 
       <dialog ref={contact} aria-labelledby="eh" onClick={backdropClose}>
@@ -50,7 +50,9 @@ export default function Header() {
       <dialog ref={about} className="about" aria-labelledby="ah" onClick={backdropClose}>
         <Close />
         <h2 id="ah">About me</h2>
+        <img className="ph" src={site.aboutPhoto.src} alt={site.aboutPhoto.alt} width={1400} height={788} />
         {site.about.map((p) => <p key={p}>{p}</p>)}
+        <p><a className="ul" href={site.aboutLink.url} target="_blank" rel="noopener noreferrer">{site.aboutLink.label}</a></p>
         <dl>{site.details.map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </dialog>
     </>

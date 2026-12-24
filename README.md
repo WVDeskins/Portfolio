@@ -70,17 +70,17 @@ In Vercel go to **Project → Settings → Domains**, add `willdeskins.com`, and
 | **Status** | *Published* = live. *Coming soon* = empty card for that company. *Draft* = hidden. |
 | **Order** | Card order, from lowest to highest |
 | **Slug** | Page address, like `camera-control` → willdeskins.com/camera-control |
-| **Role**, **Year** | Shown under the title on the project page |
+| **Industry**, **Role** | Shown under the title on the project page, after the company |
 | **Cover** | Card and page image |
 | **Cover background** | Optional hex color behind the cover, like `#dce2e8` |
 | **Cover shadow** | Soft drop shadow, for covers with transparent edges like a device mockup |
 | **Summary** | Alt text describing the cover, for screen readers |
 
 **Writing a case study** (the page body):
-- **Heading** = section title (Overview, The problem…)
-- **Text**, **bulleted / numbered lists**, **quotes**, **callouts**, **dividers** and **toggles** all work.
-- An **image** on its own line shows in a grey frame across the full width.
-- Put **two or three images in columns** (drag one beside another) to show them side by side.
+- **Intro:** the paragraphs at the top, before any columns, show under the title.
+- **Sections:** each section is a set of two **columns**. In the left column put a **Heading**, the paragraphs, and optionally a **callout** with 🎉 for the result. In the right column put the image (or two). The site shows text on the left and a 509px image on the right.
+- To swap a grey placeholder, click it in Notion, then **Replace** and upload your screenshot. Export at 1018px wide for sharp images.
+- Text, lists and quotes outside columns show in a 683px column.
 
 About, email and Linkedin live in `lib/site.ts`.
 
@@ -103,3 +103,10 @@ npm run dev       # live Notion data (needs a .env.local, copy .env.example)
 | `lib/notion.ts` | Reads the Notion database |
 | `app/api/img/…` | Serves Notion images (Notion's own links expire after an hour) |
 | `app/api/revalidate` | The instant-publish link |
+
+## Local covers
+
+`lib/site.ts` → `covers` maps a project slug to an image in `public/covers/`. A cover listed
+there is used instead of the Notion Cover (Crop Management, Wegmans and ServiceLink today).
+Delete a line to go back to the image uploaded in Notion. Cards with Status "Coming soon"
+show their cover faded with a lock and "Coming soon", and don't link anywhere.

@@ -2,6 +2,7 @@ import 'server-only';
 import { Client } from '@notionhq/client';
 import { cache } from 'react';
 import { mockProjects, mockBlocks } from './mock';
+import { site } from './site';
 
 export type Project = {
   id: string;
@@ -11,6 +12,7 @@ export type Project = {
   order: number;
   slug: string;
   role: string;
+  industry: string;
   year: string;
   cover: string | null; // src for <img>, or null
   coverBg: string;
@@ -45,12 +47,18 @@ const text = (p: any) => (p?.rich_text ?? p?.title ?? []).map((t: any) => t.plai
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hex = (s: string) => (/^#[0-9a-f]{3,8}$/i.test(s) ? s : '');
 
+/** Swap in a local cover from site.covers when one is set for this slug. */
+export function withLocalCover(p: Project): Project {
+  const c = site.covers[p.slug];
+  return c ? { ...p, cover: c.src, coverBg: c.bg, coverShadow: false, alt: c.alt } : p;
+}
+
 function toProject(page: any): Project {
   const pr = page.properties;
   const title = text(pr.Title);
   const status = pr.Status?.select?.name === 'Coming soon' ? 'Coming soon' : 'Published';
   const hasCover = (pr.Cover?.files ?? []).length > 0;
-  return {
+  return withLocalCover({
     id: page.id,
     title,
     company: pr.Company?.select?.name ?? '',
@@ -58,13 +66,14 @@ function toProject(page: any): Project {
     order: pr.Order?.number ?? 999,
     slug: text(pr.Slug) || toSlug(title),
     role: text(pr.Role),
+    industry: text(pr.Industry),
     year: text(pr.Year),
     // Notion file links expire after an hour, so covers go through our own image route
     cover: hasCover ? `/api/img/cover/${page.id}` : null,
     coverBg: hex(text(pr['Cover background'])) || (status === 'Coming soon' ? '#e7e7e7' : '#efefef'),
     coverShadow: !!pr['Cover shadow']?.checkbox,
     alt: text(pr.Summary) || title,
-  };
+  });
 }
 
 /** All projects that aren't drafts, in Order. Cached per request. */
