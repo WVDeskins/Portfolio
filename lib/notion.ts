@@ -114,8 +114,8 @@ export async function getBlocks(pageId: string, depth = 0): Promise<Block[]> {
   return blocks;
 }
 
-/** Fresh, short-lived URL for a cover or an image block. */
-export async function getImageUrl(kind: 'cover' | 'block', id: string): Promise<string | null> {
+/** Fresh, short-lived URL for a cover, an image block or a video block. */
+export async function getImageUrl(kind: 'cover' | 'block' | 'video', id: string): Promise<string | null> {
   requireEnv();
   if (kind === 'cover') {
     const page: any = await notion.pages.retrieve({ page_id: id });
@@ -123,6 +123,6 @@ export async function getImageUrl(kind: 'cover' | 'block', id: string): Promise<
     return f ? (f.type === 'external' ? f.external.url : f.file.url) : null;
   }
   const block: any = await notion.blocks.retrieve({ block_id: id });
-  const img = block.image;
+  const img = kind === 'video' ? block.video : block.image;
   return img ? (img.type === 'external' ? img.external.url : img.file.url) : null;
 }

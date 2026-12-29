@@ -1,5 +1,7 @@
 import type { Block, RichText } from '@/lib/notion';
 import { Fragment } from 'react';
+import Video from './Video';
+import { site } from '@/lib/site';
 
 /** Notion rich text → inline elements */
 export function Text({ rt }: { rt?: RichText[] }) {
@@ -36,11 +38,37 @@ function Image({ b }: { b: Block }) {
   );
 }
 
-const isMedia = (col?: Block) => !!col?.children?.length && col.children.every((c) => c.type === 'image');
+/**
+ * A Notion video. When its file name matches one in site.videos, the copy in public/videos plays
+ * (season-boundary.mp4 in Notion → /videos/season-boundary.webm). Otherwise the Notion upload plays.
+ */
+function VideoFigure({ b }: { b: Block }) {
+  const v = b.video;
+  const url: string = v.type === 'external' ? v.external.url : v.file.url;
+  const file = decodeURIComponent(url.split(/[?#]/)[0].split('/').pop() ?? '');
+  const name = file.replace(/\.[^.]+$/, '');
+  const local = site.videos[name];
+  if (!local && v.type === 'external' && !/\.(mp4|webm|mov|m4v)$/i.test(file)) return null; // e.g. a YouTube link
+  const caption = v.caption?.map((t: RichText) => t.plain_text).join('');
+  return (
+    <figure className="frame">
+      {local
+        ? <Video name={name} label={caption || local} />
+        : <Video src={v.type === 'external' ? url : `/api/img/video/${b.id}`} label={caption} />}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+const isMedia = (col?: Block) => !!col?.children?.length
+  // Notion often leaves an empty line under an upload, so ignore those
+  && col.children.some((c) => c.type === 'image' || c.type === 'video')
+  && col.children.every((c) => c.type === 'image' || c.type === 'video'
+    || (c.type === 'paragraph' && !c.paragraph.rich_text.length));
 
 /**
- * A set of Notion columns. Text in one column and images in the other becomes a section:
- * text on the left, a 509px image column on the right. Anything else shows side by side.
+ * A set of Notion columns. Text in one column and images or videos in the other becomes a section:
+ * text on the left, a 509px media column on the right. Anything else shows side by side.
  */
 export function Row({ b }: { b: Block }) {
   const cols = b.children ?? [];
@@ -64,7 +92,7 @@ export function Row({ b }: { b: Block }) {
 /**
  * Renders case-study text written in Notion.
  * Heading → section title, paragraph → body, callout → result line (🎉 …),
- * image → full-width image, lists, quotes, dividers and toggles.
+ * image and video → full width, lists, quotes, dividers and toggles.
  */
 export default function Blocks({ blocks }: { blocks: Block[] }) {
   const out: React.ReactNode[] = [];
@@ -87,6 +115,8 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
         out.push(<hr key={b.id} />); break;
       case 'image':
         out.push(<Image key={b.id} b={b} />); break;
+      case 'video':
+        out.push(<VideoFigure key={b.id} b={b} />); break;
       case 'column_list':
         out.push(<Row key={b.id} b={b} />); break;
       case 'bulleted_list_item': case 'numbered_list_item': {

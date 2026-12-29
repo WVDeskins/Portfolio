@@ -23,8 +23,7 @@ const rt = (s: string) => [{ plain_text: s, href: null, annotations: { bold: fal
 const h = (s: string): Block => ({ id: `b${n++}`, type: 'heading_2', heading_2: { rich_text: rt(s) } });
 const para = (s: string): Block => ({ id: `b${n++}`, type: 'paragraph', paragraph: { rich_text: rt(s) } });
 const result = (s: string): Block => ({ id: `b${n++}`, type: 'callout', callout: { rich_text: rt(s), icon: { type: 'emoji', emoji: '🎉' } } });
-const img = (src: string): Block => ({ id: `b${n++}`, type: 'image', image: { type: 'external', external: { url: src }, caption: [] } });
-const grey = (h: number) => img(`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='509' height='${h}'%3E%3Crect width='100%25' height='100%25' fill='%23efefef'/%3E%3C/svg%3E`);
+const video = (name: string): Block => ({ id: `b${n++}`, type: 'video', video: { type: 'file', file: { url: `https://files.example/${name}.mp4?sig=1` }, caption: [] } });
 const row = (text: Block[], media: Block[]): Block => ({
   id: `b${n++}`, type: 'column_list', column_list: {}, children: [
     { id: `b${n++}`, type: 'column', column: {}, children: text },
@@ -39,16 +38,16 @@ export const mockBlocks: Block[] = [
     h('Login by location'),
     para("The people running the camera didn't necessarily work with the back office, so many of them didn't have a login for our product. But they were required to log in before uploading, because that was how we matched each scan to the right client."),
     para("Since these operations are so large that we could use GPS instead. We drew a boundary around each customer's land, and any image with coordinates inside it was assigned to that customer."),
-  ], [grey(433)]),
+  ], [video('season-boundary')]),
   row([
     h('Getting setup right every time'),
     para('The person setting up the camera might have done it last season, or it might be their first time. If they got it wrong, it could waste hours of operator and AI processing time and hold up the analytics.'),
     para("We added a mandatory walkthrough, with visual tools and three simple rules: Place the camera an arm's length from the plant, Aim it at the fruiting zone, and Keep it parallel to the plant"),
     para('Setup got faster and more consistent, and errors dropped greatly over time.'),
-  ], [grey(388)]),
+  ], [video('onboarding-setup')]),
   row([
     h('Designing for the environment'),
     para('The first version of the app had a dark theme, and the glare made it hard to read. The buttons were hard to reach from a cab or handlebars, and harder to press with big gloves on.'),
     result('Entirely removed login complaints'),
-  ], [grey(433)]),
+  ], [video('screen-reflections')]),
 ];
