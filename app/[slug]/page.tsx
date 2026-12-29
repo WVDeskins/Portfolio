@@ -24,15 +24,18 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
 /**
  * Splits a Notion page into the intro (everything before the first set of columns)
- * and the rest, where each set of columns is a section and other blocks are grouped as text.
+ * and the rest, where each set of columns is a section, an image or video on its own fills the
+ * page width, and other blocks are grouped as text.
  */
 function layout(blocks: Block[]) {
   const first = blocks.findIndex((b) => b.type === 'column_list');
   const intro = first < 0 ? blocks : blocks.slice(0, first);
   const rest = first < 0 ? [] : blocks.slice(first);
-  const groups: ({ row: Block } | { text: Block[] })[] = [];
+  const groups: ({ row: Block } | { wide: Block } | { text: Block[] })[] = [];
   for (const b of rest) {
     if (b.type === 'column_list') groups.push({ row: b });
+    else if (b.type === 'image' || b.type === 'video') groups.push({ wide: b });
+    else if (b.type === 'paragraph' && !b.paragraph.rich_text.length) continue; // empty line
     else {
       const last = groups[groups.length - 1];
       if (last && 'text' in last) last.text.push(b);
@@ -71,6 +74,8 @@ export default async function ProjectPage({ params }: { params: { slug: string }
         {groups.map((g, k) =>
           'row' in g
             ? <Row key={g.row.id} b={g.row} />
+            : 'wide' in g
+            ? <div key={g.wide.id}><Blocks blocks={[g.wide]} /></div>
             : <div key={k} className="text prose"><Blocks blocks={g.text} /></div>
         )}
 
