@@ -22,6 +22,14 @@ export const site = {
     wegmans: { src: '/covers/wegmans-inventory.webp', bg: '#c9d7ee', alt: 'Tablet showing the Wegmans Equipment Ordering Application' },
     servicelink: { src: '/covers/servicelink-appraisal.webp', bg: '#bde9fb', alt: 'Three phone screens for appraisers: a day schedule, a property and a monthly orders summary' },
   } as Record<string, { src: string; bg: string; alt: string }>,
+  // Videos kept in /public/videos as name.webm, name.mp4 and name-poster.jpg (1018 × 866), with the
+  // description screen readers hear. In Notion, upload name.mp4 to a video block and this copy plays.
+  videos: {
+    'season-boundary': 'An ATV drives through vineyard rows, then a boundary is drawn around the land and labeled Assigned to Sunday Road Vineyard',
+    'onboarding-setup': "Bloom Go connects to the camera, then guides the operator through row alignment, an arm's length crop distance, camera balance and aiming",
+    'bloomgo-error-handling': 'Bloom Go stops a scan because the memory card is full, shows how to replace the card, then confirms the error is resolved and scanning resumes',
+    'screen-reflections': "Clouds drift across two tablets. The sky's reflection hides the buttons on the old dark screen, while the new light screen stays readable",
+  } as Record<string, string>,
   // How each company appears under a project title, and where it links
   companies: {
     Bloomfield: { label: 'Bloomfield.ai', url: 'https://bloomfield.ai' },

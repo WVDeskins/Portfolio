@@ -105,7 +105,8 @@ img { max-width: 100%; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) 509px; gap: 70px; align-items: start; }
 .row-media { display: flex; flex-direction: column; gap: 16px; }
 .frame { margin: 0; }
-.frame img { display: block; width: 100%; height: auto; }
+.frame img, .frame video { display: block; width: 100%; height: auto; }
+.frame video { background: #efefef; }
 .frame figcaption { padding: 10px 0 0; font-size: 15px; color: var(--mute); }
 .text .frame { margin: 0 0 1.3em; }
 .pair { display: grid; gap: 16px; }

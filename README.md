@@ -80,6 +80,7 @@ In Vercel go to **Project → Settings → Domains**, add `willdeskins.com`, and
 - **Intro:** the paragraphs at the top, before any columns, show under the title.
 - **Sections:** each section is a set of two **columns**. In the left column put a **Heading**, the paragraphs, and optionally a **callout** with 🎉 for the result. In the right column put the image (or two). The site shows text on the left and a 509px image on the right.
 - To swap a grey placeholder, click it in Notion, then **Replace** and upload your screenshot. Export at 1018px wide for sharp images.
+- **Videos** go in the right column too: type `/video` and upload an MP4. They play muted on a loop. See *Local videos* below for faster loading.
 - Text, lists and quotes outside columns show in a 683px column.
 
 About, email and Linkedin live in `lib/site.ts`.
@@ -110,3 +111,9 @@ npm run dev       # live Notion data (needs a .env.local, copy .env.example)
 there is used instead of the Notion Cover (Crop Management, Wegmans and ServiceLink today).
 Delete a line to go back to the image uploaded in Notion. Cards with Status "Coming soon"
 show their cover faded with a lock and "Coming soon", and don't link anywhere.
+
+## Local videos
+
+Videos in `public/videos/` load faster than ones served from Notion. Each needs three files: `name.webm`,
+`name.mp4` and `name-poster.jpg`, at 1018 × 866. Add `name` with a short description to `videos` in
+`lib/site.ts`, then upload `name.mp4` to a video block in Notion. The site matches them by file name.
