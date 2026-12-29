@@ -22,20 +22,26 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return p ? { title: p.title, description: `${p.title} · ${p.company}` } : {};
 }
 
+const isEmpty = (b: Block) => b.type === 'paragraph' && !b.paragraph.rich_text.length;
+const isSpacer = (b: Block) => b.type === 'divider' || isEmpty(b);
+
 /**
  * Splits a Notion page into the intro (everything before the first set of columns)
  * and the rest, where each set of columns is a section, an image or video on its own fills the
- * page width, and other blocks are grouped as text.
+ * page width, a divider adds space, and other blocks are grouped as text.
  */
 function layout(blocks: Block[]) {
   const first = blocks.findIndex((b) => b.type === 'column_list');
-  const intro = first < 0 ? blocks : blocks.slice(0, first);
-  const rest = first < 0 ? [] : blocks.slice(first);
-  const groups: ({ row: Block } | { wide: Block } | { text: Block[] })[] = [];
+  let split = first < 0 ? blocks.length : first;
+  while (split > 0 && isSpacer(blocks[split - 1])) split--; // dividers after the intro go below the cover
+  const intro = blocks.slice(0, split);
+  const rest = blocks.slice(split);
+  const groups: ({ row: Block } | { wide: Block } | { space: Block } | { text: Block[] })[] = [];
   for (const b of rest) {
     if (b.type === 'column_list') groups.push({ row: b });
     else if (b.type === 'image' || b.type === 'video') groups.push({ wide: b });
-    else if (b.type === 'paragraph' && !b.paragraph.rich_text.length) continue; // empty line
+    else if (b.type === 'divider') groups.push({ space: b });
+    else if (isEmpty(b)) continue;
     else {
       const last = groups[groups.length - 1];
       if (last && 'text' in last) last.text.push(b);
@@ -74,6 +80,8 @@ export default async function ProjectPage({ params }: { params: { slug: string }
         {groups.map((g, k) =>
           'row' in g
             ? <Row key={g.row.id} b={g.row} />
+            : 'space' in g
+            ? <div key={g.space.id} className="space" aria-hidden="true" />
             : 'wide' in g
             ? <div key={g.wide.id}><Blocks blocks={[g.wide]} /></div>
             : <div key={k} className="text prose"><Blocks blocks={g.text} /></div>

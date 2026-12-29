@@ -78,10 +78,11 @@ In Vercel go to **Project → Settings → Domains**, add `willdeskins.com`, and
 
 **Writing a case study** (the page body):
 - **Intro:** the paragraphs at the top, before any columns, show under the title.
-- **Sections:** each section is a set of two **columns**. In the left column put a **Heading**, the paragraphs, and optionally a **callout** with 🎉 for the result. In the right column put the image (or two). The site shows text on the left and a 509px image on the right.
+- **Sections:** each section is a set of two **columns**. In the left column put a **Heading**, the paragraphs, and optionally a **callout** for the result, which shows as a grey box with its emoji. In the right column put the image (or two). The site shows text on the left and a 509px image on the right.
 - To swap a grey placeholder, click it in Notion, then **Replace** and upload your screenshot. Export at 1018px wide for sharp images.
 - **Videos** go in the right column too: type `/video` and upload an MP4. They play muted on a loop. See *Local videos* below for faster loading.
 - An image or video on its own line, below the first section, fills the 1000px page width. Export at 2000px wide or more.
+- **Divider** (`---`): adds space, 50px above and 50px below. No line shows on the site. Without one, sections sit 75px apart.
 - Text, lists and quotes outside columns show in a 683px column.
 
 About, email and Linkedin live in `lib/site.ts`.

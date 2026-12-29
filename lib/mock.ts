@@ -24,6 +24,7 @@ const h = (s: string): Block => ({ id: `b${n++}`, type: 'heading_2', heading_2: 
 const para = (s: string): Block => ({ id: `b${n++}`, type: 'paragraph', paragraph: { rich_text: rt(s) } });
 const result = (s: string): Block => ({ id: `b${n++}`, type: 'callout', callout: { rich_text: rt(s), icon: { type: 'emoji', emoji: '🎉' } } });
 const video = (name: string): Block => ({ id: `b${n++}`, type: 'video', video: { type: 'file', file: { url: `https://files.example/${name}.mp4?sig=1` }, caption: [] } });
+const divider = (): Block => ({ id: `b${n++}`, type: 'divider', divider: {} });
 const row = (text: Block[], media: Block[]): Block => ({
   id: `b${n++}`, type: 'column_list', column_list: {}, children: [
     { id: `b${n++}`, type: 'column', column: {}, children: text },
@@ -38,7 +39,9 @@ export const mockBlocks: Block[] = [
     h('Login by location'),
     para("The people running the camera didn't necessarily work with the back office, so many of them didn't have a login for our product. But they were required to log in before uploading, because that was how we matched each scan to the right client."),
     para("Since these operations are so large that we could use GPS instead. We drew a boundary around each customer's land, and any image with coordinates inside it was assigned to that customer."),
+    result("Removed login from the operator's task"),
   ], [video('season-boundary')]),
+  divider(),
   row([
     h('Getting setup right every time'),
     para('The person setting up the camera might have done it last season, or it might be their first time. If they got it wrong, it could waste hours of operator and AI processing time and hold up the analytics.'),
@@ -50,4 +53,10 @@ export const mockBlocks: Block[] = [
     para('The first version of the app had a dark theme, and the glare made it hard to read. The buttons were hard to reach from a cab or handlebars, and harder to press with big gloves on.'),
     result('Entirely removed login complaints'),
   ], [video('screen-reflections')]),
+  h('Detecting turns automatically'),
+  para('Most crop lanes are long and straight, so we could tell when the camera was turning and switch lanes automatically.'),
+  result('Operators have less to do during a scan'),
+  divider(),
+  h('On-board diagnostics for technicians'),
+  para('Technicians can check the camera, GPS and storage from the same tablet.'),
 ];
