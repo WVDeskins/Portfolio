@@ -76,8 +76,10 @@ img { max-width: 100%; }
 .bar.stuck .bar-title { opacity: 1; transform: none; }
 .detail.shrunk .head h1 { opacity: 0; }
 
-/* page column: 1000px, 75px between every block */
-.page { display: flex; flex-direction: column; gap: 75px; padding-top: 13px; }
+/* page column: 1000px, 75px between every block, 100px where Notion has a divider */
+.page { --gap: 75px; display: flex; flex-direction: column; gap: var(--gap); padding-top: 13px; }
+/* a Notion divider: no line, 50px above and 50px below in place of the usual gap */
+.page > .space { margin: calc(50px - var(--gap)) 0; }
 .head h1 { font: 700 32px/1.3 var(--serif); letter-spacing: .01em; margin: 0 0 16px; transition: opacity .2s; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 27px; font: 400 18px/24px var(--serif); letter-spacing: .025em; color: var(--ink); }
 .meta a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -95,8 +97,10 @@ img { max-width: 100%; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .prose code { font-size: .85em; background: var(--card); padding: 1px 5px; }
 .prose blockquote { margin: 0 0 1.3em; padding-left: 20px; border-left: 2px solid var(--ink); font-size: 22px; line-height: 1.35; }
-.prose .result { margin: 0 0 1.3em; }
-.prose hr { border: 0; border-top: 1px solid var(--faint); margin: 0 0 1.3em; }
+.prose .callout { margin: 0 0 1.3em; padding: 24px; background: #efefef; border-radius: 0; } /* 24px lines up with the card text inset */
+.callout > p:first-of-type { margin-top: 1.3em; }
+.callout > :last-child { margin-bottom: 0; }
+.prose .space { overflow: hidden; margin: 50px 0; }
 .prose details { margin: 0 0 1.3em; }
 .detail em, .detail i { font-style: normal; }
 .text { max-width: 683px; }
@@ -150,7 +154,7 @@ dialog.about { max-width: min(calc(var(--page) * .8), calc(100vw - 32px)); max-h
   .main { padding-top: 40px; }
   .card { margin-bottom: 28px; scroll-margin-top: 24px; }
   .detail { padding-top: 8px; }
-  .page { gap: 48px; }
+  .page { --gap: 48px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .pair { grid-template-columns: minmax(0, 1fr) !important; }
 }

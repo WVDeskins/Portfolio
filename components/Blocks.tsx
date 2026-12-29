@@ -91,7 +91,7 @@ export function Row({ b }: { b: Block }) {
 
 /**
  * Renders case-study text written in Notion.
- * Heading → section title, paragraph → body, callout → result line (🎉 …),
+ * Heading → section title, paragraph → body, callout → grey box (🎉 …),
  * image and video → full width, lists, quotes, dividers and toggles.
  */
 export default function Blocks({ blocks }: { blocks: Block[] }) {
@@ -107,12 +107,17 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
       case 'quote':
         out.push(<blockquote key={b.id}><Text rt={v.rich_text} /></blockquote>); break;
       case 'callout': {
-        const icon = v.icon?.type === 'emoji' ? v.icon.emoji : '🎉';
-        out.push(<p key={b.id} className="result"><span aria-hidden="true">{icon} </span><Text rt={v.rich_text} /></p>);
+        const icon = v.icon?.type === 'emoji' ? v.icon.emoji : v.icon ? '🎉' : null;
+        out.push(
+          <div key={b.id} className="callout">
+            {icon && <span aria-hidden="true">{icon} </span>}<Text rt={v.rich_text} />
+            {b.children && <Blocks blocks={b.children} />}
+          </div>
+        );
         break;
       }
       case 'divider':
-        out.push(<hr key={b.id} />); break;
+        out.push(<div key={b.id} className="space" aria-hidden="true" />); break; // adds space, no line
       case 'image':
         out.push(<Image key={b.id} b={b} />); break;
       case 'video':
