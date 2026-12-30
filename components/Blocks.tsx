@@ -46,7 +46,9 @@ function VideoFigure({ b }: { b: Block }) {
   const v = b.video;
   const url: string = v.type === 'external' ? v.external.url : v.file.url;
   const file = decodeURIComponent(url.split(/[?#]/)[0].split('/').pop() ?? '');
-  const name = file.replace(/\.[^.]+$/, '');
+  // Downloads often gain a number (name_1.webm, name (1).webm), so that is ignored when the exact name is unknown
+  const exact = file.replace(/\.[^.]+$/, '');
+  const name = site.videos[exact] ? exact : exact.replace(/(?:[_-]\d+|[\s_]*\(\d+\)|_\d+_)$/, '');
   const local = site.videos[name];
   if (!local && v.type === 'external' && !/\.(mp4|webm|mov|m4v)$/i.test(file)) return null; // e.g. a YouTube link
   const caption = v.caption?.map((t: RichText) => t.plain_text).join('');

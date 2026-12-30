@@ -29,6 +29,9 @@ export const site = {
     'onboarding-setup': "Bloom Go connects to the camera, then guides the operator through row alignment, an arm's length crop distance, camera balance and aiming",
     'bloomgo-error-handling': 'Bloom Go stops a scan because the memory card is full, shows how to replace the card, then confirms the error is resolved and scanning resumes',
     'screen-reflections': "Clouds drift across two tablets. The sky's reflection hides the buttons on the old dark screen, while the new light screen stays readable",
+    'operation-to-plant': 'The dashboard map zooms from every ranch in the operation to one ranch, then a block, then a single scan point and its photo',
+    'report-builder': 'An empty report is filled in with dates, ranches and grape varieties, then its charts are opened up from dates to ranches to blocks',
+    'block-tools': 'A block map is filtered by berry diameter, uniformity and shoot length, then a weak area is circled, reviewed and given a comment',
   } as Record<string, string>,
   // How each company appears under a project title, and where it links
   companies: {
