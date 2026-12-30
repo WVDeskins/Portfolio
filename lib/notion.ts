@@ -34,7 +34,10 @@ export type Block = {
   [key: string]: any;
 };
 
-const MOCK = process.env.NOTION_MOCK === '1';
+// Sample data for `npm run preview`, and for Vercel previews that don't have the Notion settings.
+// The live site never uses it: without the settings, its build stops with an error.
+const MOCK = process.env.NOTION_MOCK === '1'
+  || (process.env.VERCEL_ENV === 'preview' && !(process.env.NOTION_TOKEN && process.env.NOTION_DATABASE_ID));
 const notion = new Client({ auth: process.env.NOTION_TOKEN });
 
 // Notion allows about 3 requests a second and refuses the rest. A build loads every page at once,

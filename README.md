@@ -47,6 +47,8 @@ Without this step the site can't see the database.
 
 3. Click **Deploy**. You'll get a `*.vercel.app` address to check everything.
 
+Vercel also builds a preview of every pull request. Previews show sample content unless you tick **Preview** as well as Production for `NOTION_TOKEN` and `NOTION_DATABASE_ID`.
+
 ### 6. Publish changes instantly (optional)
 The site re-checks Notion every 5 minutes on its own. To publish right away, open:
 
