@@ -141,7 +141,7 @@ dialog p { margin: 0 0 12px; font-size: 18px; line-height: 1.35; }
 /* About: 20% narrower than the 1000px content area, with a photo */
 dialog.about { max-width: min(calc(var(--page) * .8), calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
 .about h2 { margin-bottom: 20px; }
-.about .x { position: sticky; top: 0; float: right; margin: -20px -20px -24px 0; z-index: 1; } /* stays in reach while the panel scrolls */
+.about .x { position: sticky; top: -20px; right: auto; float: right; margin: -20px -20px -24px 0; z-index: 1; } /* stays in reach while the panel scrolls */
 .about .ph { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 24px; background: #9fb0c4; }
 .about .ul { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .about .ul:hover { color: var(--mute); }
