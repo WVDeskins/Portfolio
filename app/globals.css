@@ -141,12 +141,26 @@ dialog p { margin: 0 0 12px; font-size: 18px; line-height: 1.35; }
 /* About: 20% narrower than the 1000px content area, with a photo */
 dialog.about { max-width: min(calc(var(--page) * .8), calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
 .about h2 { margin-bottom: 20px; }
+.about .x { position: sticky; top: 0; float: right; margin: -20px -20px -24px 0; z-index: 1; } /* stays in reach while the panel scrolls */
 .about .ph { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 24px; background: #9fb0c4; }
 .about .ul { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .about .ul:hover { color: var(--mute); }
 .about dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 18px 0 0; font-size: 16px; }
 .about dt { color: var(--mute); }
 .about dd { margin: 0; }
+.about .dl { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; }
+.about .dl:hover { background: #333; }
+.hist { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--faint); }
+.hist h3 { font: 600 24px/1.2 var(--serif); margin: 0 0 24px; }
+.hist ol, .hist ul { list-style: none; margin: 0; padding: 0; }
+.hist ol > li { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; margin-bottom: 32px; }
+.hist ol > li:last-child { margin-bottom: 0; }
+.hist h4 { font: 600 18px/1.35 var(--serif); margin: 0; }
+.hist .sub { font-size: 17px; color: #6b6b6b; }
+.hist ul li { font-size: 18px; margin-bottom: 12px; }
+.hist ul li:last-child { margin-bottom: 0; }
+.hist strong { font-weight: 600; }
+@media (max-width: 640px) { .hist ol > li { grid-template-columns: minmax(0, 1fr); } }
 
 /* My role: opens from the job title on a project page */
 dialog.rolebox { max-width: min(600px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }

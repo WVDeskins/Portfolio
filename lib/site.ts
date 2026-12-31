@@ -13,6 +13,27 @@ export const site = {
     ['Focus', 'Product & UX design, robotics'],
     ['Studied', 'BA Art and Design, West Virginia University'],
   ] as [string, string][],
+  // Download button in About. To update it, replace the PDF in /public and keep the same file name.
+  resume: '/WillDeskins-Resume.pdf',
+  // Work history in About, newest first. **Double stars** make text bold.
+  history: [
+    { company: 'Bloomfield Robotics', dates: '2024 – 2026', position: 'Staff Product Designer', wins: [
+      '**Cut setup-related support tickets 77%**, nearly halved time-to-first-scan (35 to 18 min), and enabled growers to self-resolve 80% of camera and ATV issues by redesigning the camera setup app and adding in-product troubleshooting steps.',
+      'Unlocked **expansion into 3+ crops and 40+ varieties** by replacing a dashboard that needed constant per-crop changes with a universal, detection-level architecture.',
+      "Grew farmers' digital engagement **300% year over year** by replacing a map-only UI with data-driven reporting.",
+    ] },
+    { company: 'Penn Entertainment', dates: '2022 – 2023', position: 'Sr. Product Designer', wins: [
+      '**Drove ~3,000 bet slip shares** a week by designing social sharing for group chats and social media, turning bettors into a referral channel.',
+      "Helped consolidate Barstool Sportsbook into Penn's new flagship app by migrating it into a theme within a shared platform.",
+    ] },
+    { company: 'PNC Wealth', dates: '2018 – 2022', position: 'Sr. Product Designer', wins: [
+      '**Cut client onboarding from 3–4 meetings to 1–2** by designing an app that let clients gather documents ahead of time, shifting meetings from paperwork to life planning.',
+      'Ensured pages and components met **WCAG accessibility standards** across the PNC Wealth experience.',
+    ] },
+    { company: 'ServiceLink', dates: '2015 – 2018', position: 'Product Designer', wins: [
+      'Helped home buyers schedule appraisals sooner by leading the vision for a cross-platform scheduling app, with a companion appraiser app that auto-booked assignments onto their calendars.',
+    ] },
+  ],
   aboutPhoto: { src: '/about-van.png', alt: 'Will sitting on the bumper of his red Volkswagen camper van at a roadside overlook at dusk' },
   aboutLink: { label: 'Read my WVU Stories profile, Connect the Dots', url: 'https://stories.wvu.edu/connect-the-dots' },
   // Covers kept in /public/covers, by project slug. These win over the Notion Cover,

@@ -10,6 +10,9 @@ const Close = () => (
   </button>
 );
 
+// **text** in lib/site.ts shows as bold
+const bold = (s: string) => s.split('**').map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
+
 // Clicking the dimmed backdrop closes a dialog
 const backdropClose = (e: React.MouseEvent<HTMLDialogElement>) => { if (e.target === e.currentTarget) e.currentTarget.close(); };
 
@@ -54,6 +57,25 @@ export default function Header() {
         {site.about.map((p) => <p key={p}>{p}</p>)}
         <p><a className="ul" href={site.aboutLink.url} target="_blank" rel="noopener noreferrer">{site.aboutLink.label}</a></p>
         <dl>{site.details.map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <a className="cp dl" href={site.resume} download>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          Download my resume
+        </a>
+        <section className="hist" aria-labelledby="wh">
+          <h3 id="wh">Where I&apos;ve worked</h3>
+          <ol>
+            {site.history.map((j) => (
+              <li key={j.company}>
+                <div>
+                  <h4>{j.company}</h4>
+                  <div className="sub">{j.position}</div>
+                  <div className="sub">{j.dates}</div>
+                </div>
+                <ul>{j.wins.map((w) => <li key={w}>{bold(w)}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </section>
       </dialog>
     </>
   );
