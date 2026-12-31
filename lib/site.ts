@@ -33,6 +33,10 @@ export const site = {
     'report-builder': 'An empty report is filled in with dates, ranches and grape varieties, then its charts are opened up from dates to ranches to blocks',
     'block-tools': 'A block map is filtered by berry diameter, uniformity and shoot length, then a weak area is circled, reviewed and given a comment',
     'variety-stages': 'A blueberry variety is edited: a stage is renamed, colors are added from a dropdown, a size slider is set, and the variety is saved',
+    'shareable-betslip': 'On an iPhone, a bet slip is shared to a group chat with the message Easy money tonight, and friends react with hearts and thumbs up',
+    'live-bet-tracking': 'A lock screen alert opens My Bets, where scores and progress bars update as two games play out, until both bets are won',
+    'search-bets-casino': 'A search for Packers adds a bet to the betslip, then a search for Starburst opens the casino game',
+    'theme-change': 'The same app screen changes from the Barstool theme to theScore Bet, then to ESPN BET, while the layout stays the same',
   } as Record<string, string>,
   // How each company appears under a project title, and where it links
   companies: {
