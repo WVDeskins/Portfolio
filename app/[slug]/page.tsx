@@ -7,6 +7,7 @@ import { Cover } from '@/components/ProjectCard';
 import Blocks, { Row } from '@/components/Blocks';
 import { site } from '@/lib/site';
 import ProjectBar from '@/components/ProjectBar';
+import RoleModal from '@/components/RoleModal';
 
 export const revalidate = 300;
 export const dynamicParams = true; // new projects published in Notion get a page without a redeploy
@@ -69,7 +70,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
           <div className="meta">
             {co ? <a href={co.url} target="_blank" rel="noopener noreferrer">{co.label}</a> : <span>{p.company}</span>}
             {p.industry && <span>{p.industry}</span>}
-            {p.role && <span>{p.role}</span>}
+            <RoleModal p={p} />
           </div>
         </header>
 

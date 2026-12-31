@@ -73,6 +73,8 @@ In Vercel go to **Project → Settings → Domains**, add `willdeskins.com`, and
 | **Order** | Card order, from lowest to highest |
 | **Slug** | Page address, like `camera-control` → willdeskins.com/camera-control |
 | **Industry**, **Role** | Shown under the title on the project page, after the company |
+| **My role** | Opens from the job title on the project page. Each line is a paragraph. Leave it empty for a plain title. |
+| **Team**, **Team size** | Shown under *My role*. Put each person or group on its own line. |
 | **Cover** | Card and page image |
 | **Cover background** | Optional hex color behind the cover, like `#dce2e8` |
 | **Cover shadow** | Soft drop shadow, for covers with transparent edges like a device mockup |

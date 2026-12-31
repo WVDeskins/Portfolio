@@ -4,15 +4,22 @@ import { site } from './site';
 
 const p = (o: Partial<Project> & Pick<Project, 'title' | 'company' | 'slug'>, i: number): Project => {
   const x: Project = { id: `mock-${i}`, status: 'Published', order: i, role: 'Lead Designer', industry: '', year: '', cover: null,
+    myRole: [], team: [], teamSize: '',
     coverBg: '#efefef', coverShadow: false, alt: o.title, ...o };
   const c = site.covers[x.slug]; // same local-cover override as lib/notion.ts
   return c ? { ...x, cover: c.src, coverBg: c.bg, coverShadow: false, alt: c.alt } : x;
 };
 
 export const mockProjects: Project[] = [
-  p({ title: 'Robotic controls', company: 'Bloomfield', industry: 'Agtech', slug: 'camera-control', cover: '/mock/camera-control.webp' }, 1),
-  p({ title: 'Crop Management', company: 'Bloomfield', industry: 'Agtech', slug: 'crop-and-farm-management', cover: '/mock/crop-tablet.webp', coverBg: '#f3f3f3', coverShadow: true }, 2),
-  p({ title: 'Sports engagement', company: 'Barstool', industry: 'Sports', role: 'Senior Designer', slug: 'sports-engagement', cover: '/mock/shareable-betslip.webp', coverBg: '#dce2e8' }, 3),
+  p({ title: 'Robotic controls', company: 'Bloomfield', industry: 'Agtech', slug: 'camera-control', cover: '/mock/camera-control.webp',
+    myRole: ['I led the full redesign of Bloom Go, the app operators use to run the camera in the field.', 'I also reviewed the whole experience and recommended changes that would make the work easier for customers out in the field.'],
+    team: ['Me, Lead Designer', '2 front-end engineers', 'Camera programmer', 'Technicians'] }, 1),
+  p({ title: 'Crop Management', company: 'Bloomfield', industry: 'Agtech', slug: 'crop-and-farm-management', cover: '/mock/crop-tablet.webp', coverBg: '#f3f3f3', coverShadow: true,
+    myRole: ['I led the redirection of the dashboard, from a system built around crops to one built around detections. That made the data more flexible and more available to the people using it.', 'I also created the product team at Bloomfield, where we discussed next steps and made plans together.'],
+    team: ['Me, Lead Designer', 'AI engineers', 'Product managers', 'QA', 'Customer relations'] }, 2),
+  p({ title: 'Sports engagement', company: 'Barstool', industry: 'Sports', role: 'Senior Designer', slug: 'sports-engagement', cover: '/mock/shareable-betslip.webp', coverBg: '#dce2e8',
+    myRole: ['I was the engagement designer. I looked for the ways people were using the Barstool app, then recommended or designed updates that made the games more enjoyable and easier to use.', 'I also introduced features that would bring customers back more often.', 'I worked with the engagement team to create those plans and carry them out.'],
+    team: ['Me, engagement designer', 'Product manager', 'UX lead', 'Junior designer', 'Engineering manager'], teamSize: '5, including me' }, 3),
   p({ title: 'Investment management', company: 'PNC Bank', role: 'Product designer', slug: 'investment-management', status: 'Coming soon', cover: '/mock/pnc-wealth.webp', coverBg: '#4a4e5e' }, 5),
   p({ title: 'Inventory management', company: 'Wegmans', slug: 'wegmans', status: 'Coming soon', coverBg: '#e7e7e7' }, 6),
   p({ title: 'Appraisal scheduling', company: 'ServiceLink', slug: 'servicelink', status: 'Coming soon', coverBg: '#e7e7e7' }, 7),

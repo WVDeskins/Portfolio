@@ -13,6 +13,9 @@ export type Project = {
   order: number;
   slug: string;
   role: string;
+  myRole: string[]; // paragraphs in the role modal
+  team: string[];
+  teamSize: string;
   industry: string;
   year: string;
   cover: string | null; // src for <img>, or null
@@ -81,6 +84,7 @@ function requireEnv() {
 }
 
 const text = (p: any) => (p?.rich_text ?? p?.title ?? []).map((t: any) => t.plain_text).join('').trim();
+const lines = (p: any) => text(p).split('\n').map((s: string) => s.trim()).filter(Boolean);
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hex = (s: string) => (/^#[0-9a-f]{3,8}$/i.test(s) ? s : '');
 
@@ -107,6 +111,9 @@ function toProject(page: any): Project {
     order: pr.Order?.number ?? 999,
     slug: text(pr.Slug) || toSlug(title),
     role: text(pr.Role),
+    myRole: lines(pr['My role']),
+    team: lines(pr.Team),
+    teamSize: text(pr['Team size']),
     industry: text(pr.Industry),
     year: text(pr.Year),
     // Notion file links expire after an hour, so covers go through our own image route. That route is
