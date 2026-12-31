@@ -45,7 +45,7 @@ export const site = {
   // How each company appears under a project title, and where it links
   companies: {
     Bloomfield: { label: 'Bloomfield.ai', url: 'https://bloomfield.ai' },
-    'Penn Entertainment': { label: 'Penn Entertainment', url: 'https://sportsbook.thescore.bet/' },
+    Barstool: { label: 'Barstool', url: 'https://sportsbook.thescore.bet/' },
     'PNC Bank': { label: 'PNC Bank', url: 'https://www.pnc.com' },
     Wegmans: { label: 'Wegmans', url: 'https://www.wegmans.com' },
     ServiceLink: { label: 'ServiceLink', url: 'https://www.svclnk.com' },
