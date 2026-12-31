@@ -12,7 +12,7 @@ const p = (o: Partial<Project> & Pick<Project, 'title' | 'company' | 'slug'>, i:
 export const mockProjects: Project[] = [
   p({ title: 'Robotic controls', company: 'Bloomfield', industry: 'Agtech', slug: 'camera-control', cover: '/mock/camera-control.webp' }, 1),
   p({ title: 'Crop Management', company: 'Bloomfield', industry: 'Agtech', slug: 'crop-and-farm-management', cover: '/mock/crop-tablet.webp', coverBg: '#f3f3f3', coverShadow: true }, 2),
-  p({ title: 'Sports engagement', company: 'Penn Entertainment', industry: 'Sports', role: 'Senior Designer', slug: 'sports-engagement', cover: '/mock/shareable-betslip.webp', coverBg: '#dce2e8' }, 3),
+  p({ title: 'Sports engagement', company: 'Barstool', industry: 'Sports', role: 'Senior Designer', slug: 'sports-engagement', cover: '/mock/shareable-betslip.webp', coverBg: '#dce2e8' }, 3),
   p({ title: 'Investment management', company: 'PNC Bank', role: 'Product designer', slug: 'investment-management', status: 'Coming soon', cover: '/mock/pnc-wealth.webp', coverBg: '#4a4e5e' }, 5),
   p({ title: 'Inventory management', company: 'Wegmans', slug: 'wegmans', status: 'Coming soon', coverBg: '#e7e7e7' }, 6),
   p({ title: 'Appraisal scheduling', company: 'ServiceLink', slug: 'servicelink', status: 'Coming soon', coverBg: '#e7e7e7' }, 7),
