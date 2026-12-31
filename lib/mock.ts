@@ -12,7 +12,8 @@ const p = (o: Partial<Project> & Pick<Project, 'title' | 'company' | 'slug'>, i:
 
 export const mockProjects: Project[] = [
   p({ title: 'Robotic controls', company: 'Bloomfield', industry: 'Agtech', slug: 'camera-control', cover: '/mock/camera-control.webp',
-    myRole: ['I led the full redesign of Bloom Go, the app operators use to run the camera in the field.', 'I also reviewed the whole experience and recommended changes that would make the work easier for customers out in the field.'] }, 1),
+    myRole: ['I led the full redesign of Bloom Go, the app operators use to run the camera in the field.', 'I also reviewed the whole experience and recommended changes that would make the work easier for customers out in the field.'],
+    team: ['Me, Lead Designer', '2 front-end engineers', 'Camera programmer', 'Technicians'] }, 1),
   p({ title: 'Crop Management', company: 'Bloomfield', industry: 'Agtech', slug: 'crop-and-farm-management', cover: '/mock/crop-tablet.webp', coverBg: '#f3f3f3', coverShadow: true,
     myRole: ['I led the redirection of the dashboard, from a system built around crops to one built around detections. That made the data more flexible and more available to the people using it.', 'I also created the product team at Bloomfield, where we discussed next steps and made plans together.'],
     team: ['Me, Lead Designer', 'AI engineers', 'Product managers', 'QA', 'Customer relations'] }, 2),
