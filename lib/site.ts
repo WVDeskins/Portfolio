@@ -18,10 +18,14 @@ export const site = {
   // Covers kept in /public/covers, by project slug. These win over the Notion Cover,
   // so delete a line here to go back to whatever is uploaded in Notion.
   covers: {
-    'crop-and-farm-management': { src: '/covers/crop-management.webp', bg: '#d9a77a', alt: 'Rows of blueberry bushes on a farm in the desert foothills at sunset' },
     wegmans: { src: '/covers/wegmans-inventory.webp', bg: '#c9d7ee', alt: 'Tablet showing the Wegmans Equipment Ordering Application' },
     servicelink: { src: '/covers/servicelink-appraisal.webp', bg: '#bde9fb', alt: 'Three phone screens for appraisers: a day schedule, a property and a monthly orders summary' },
   } as Record<string, { src: string; bg: string; alt: string }>,
+  // Covers show at 916 × 567 and are trimmed evenly to fit. Name the edge to keep when something
+  // important sits near it, by project slug.
+  coverKeep: {
+    'crop-and-farm-management': 'top', // the chart is near the top
+  } as Record<string, string>,
   // Videos kept in /public/videos as name.webm, name.mp4 and name-poster.jpg (1018 × 866), with the
   // description screen readers hear. In Notion, upload name.mp4 to a video block and this copy plays.
   videos: {

@@ -112,8 +112,9 @@ npm run dev       # live Notion data (needs a .env.local, copy .env.example)
 ## Local covers
 
 `lib/site.ts` → `covers` maps a project slug to an image in `public/covers/`. A cover listed
-there is used instead of the Notion Cover (Crop Management, Wegmans and ServiceLink today).
-Delete a line to go back to the image uploaded in Notion. Cards with Status "Coming soon"
+there is used instead of the Notion Cover (Wegmans and ServiceLink today).
+Delete a line to go back to the image uploaded in Notion.
+Covers show at 916 × 567; `coverKeep` names the edge to keep when a cover is taller than that. Cards with Status "Coming soon"
 show their cover faded with a lock and "Coming soon", and don't link anywhere.
 
 ## Local videos

@@ -1,4 +1,5 @@
 import 'server-only';
+import { createHash } from 'crypto';
 import { Client } from '@notionhq/client';
 import { cache } from 'react';
 import { mockProjects, mockBlocks } from './mock';
@@ -83,6 +84,10 @@ const text = (p: any) => (p?.rich_text ?? p?.title ?? []).map((t: any) => t.plai
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hex = (s: string) => (/^#[0-9a-f]{3,8}$/i.test(s) ? s : '');
 
+/** A short id for an uploaded file. The part of its link before "?" stays the same until the file is replaced. */
+const fileVersion = (f: any) => createHash('sha1')
+  .update(String(f.external?.url ?? f.file?.url ?? '').split('?')[0]).digest('hex').slice(0, 10);
+
 /** Swap in a local cover from site.covers when one is set for this slug. */
 export function withLocalCover(p: Project): Project {
   const c = site.covers[p.slug];
@@ -104,8 +109,9 @@ function toProject(page: any): Project {
     role: text(pr.Role),
     industry: text(pr.Industry),
     year: text(pr.Year),
-    // Notion file links expire after an hour, so covers go through our own image route
-    cover: hasCover ? `/api/img/cover/${page.id}` : null,
+    // Notion file links expire after an hour, so covers go through our own image route. That route is
+    // cached for a week, so ?v= changes with the uploaded file and a new cover shows right away.
+    cover: hasCover ? `/api/img/cover/${page.id}?v=${fileVersion(pr.Cover.files[0])}` : null,
     coverBg: hex(text(pr['Cover background'])) || (status === 'Coming soon' ? '#e7e7e7' : '#efefef'),
     coverShadow: !!pr['Cover shadow']?.checkbox,
     alt: text(pr.Summary) || title,
