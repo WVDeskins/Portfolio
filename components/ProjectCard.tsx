@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import type { Project } from '@/lib/notion';
+import { site } from '@/lib/site';
 
 export function Cover({ p }: { p: Project }) {
   return (
     <div className="media">
       <div className="art" style={{ background: p.coverShadow ? 'none' : p.coverBg }}>
-        {p.cover && <img src={p.cover} alt={p.alt} className={p.coverShadow ? 'shadow' : undefined} />}
+        {p.cover && <img src={p.cover} alt={p.alt} className={p.coverShadow ? 'shadow' : undefined}
+          style={{ objectPosition: site.coverKeep[p.slug] }} />}
       </div>
     </div>
   );
