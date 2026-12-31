@@ -89,7 +89,7 @@ In Vercel go to **Project → Settings → Domains**, add `willdeskins.com`, and
 - **Divider** (`---`): adds space, 50px above and 50px below. No line shows on the site. Without one, sections sit 75px apart.
 - Text, lists and quotes outside columns show in a 683px column.
 
-About, email and Linkedin live in `lib/site.ts`.
+About, work history, email and Linkedin live in `lib/site.ts`. The resume is `public/WillDeskins-Resume.pdf`: replace that file, keeping its name, to update the download.
 
 ## Working on the code
 
